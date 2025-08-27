@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sharifarm — BioAg Tech</title>
+  <meta name="description" content="Sharifarm blends biology and engineering to deliver water-saving devices, algae‑integrated systems, and PFAS detection for resilient agriculture and communities." />
+  <meta name="theme-color" content="#38b000" />
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" x2="1" y1="1" y2="0"><stop stop-color="%2338b000"/><stop offset=".7" stop-color="%237ae582"/></linearGradient></defs><rect width="64" height="64" rx="12" fill="%230e1511"/><path d="M12 38c8 0 12-12 20-12s12 12 20 12" fill="none" stroke="url(%23g)" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="24" r="6" fill="%2338b000"/></svg>'>
+  <style>
+    :root{
+      --bg:#08100b;
+      --bg2:#0d1510;
+      --text:#e9f4ec;
+      --muted:#b8c7bd;
+      --primary:#38b000;
+      --accent:#7ae582;
+      --card:rgba(255,255,255,.06);
+      --border:rgba(255,255,255,.12);
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,"Noto Sans",sans-serif;
+      line-height:1.6;color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(56,176,0,.18), transparent 60%),
+        radial-gradient(1200px 600px at 0% 20%, rgba(122,229,130,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2) 60%, #0a120e);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin-inline:auto}
+    /* Skip link */
+    .skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:.5rem 1rem;border-radius:.5rem}
+    .skip:focus{left:.75rem;top:.75rem;z-index:999}
+    /* NAV */
+    nav{
+      position:sticky;top:0;backdrop-filter:blur(6px);
+      background:linear-gradient(180deg, rgba(13,21,16,.8), rgba(13,21,16,.4));
+      border-bottom:1px solid var(--border);
+      z-index:50;
+    }
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.2px}
+    .brand .logo{width:32px;height:32px;border-radius:9px;background:conic-gradient(from 120deg,#0f1a14,#0f1a14 40%, rgba(56,176,0,.5));display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--border)}
+    .brand span{font-size:1.05rem}
+    .menu{display:flex;gap:1.2rem;align-items:center}
+    .menu a{opacity:.9}
+    .menu a:hover{opacity:1}
+    .btn{display:inline-block;padding:.6rem .95rem;border-radius:999px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));box-shadow:var(--shadow);font-weight:600}
+    .btn.primary{border-color:transparent;background:linear-gradient(180deg,var(--primary),#2a8a00);color:#08100b}
+    .hamburger{display:none;cursor:pointer;border:1px solid var(--border);padding:.45rem .6rem;border-radius:.6rem}
+    /* HERO */
+    .hero{padding:5.5rem 0 3.5rem;position:relative;overflow:hidden}
+    .hero-grid{display:grid;gap:2rem;grid-template-columns:1.1fr .9fr;align-items:center}
+    .eyebrow{display:inline-flex;gap:.5rem;align-items:center;padding:.25rem .6rem;border:1px solid var(--border);border-radius:999px;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.03)}
+    h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:.8rem 0 1rem}
+    .lead{font-size:clamp(1rem,2.2vw,1.15rem);color:var(--muted);max-width:65ch}
+    .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
+    .hero-card{border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border-radius:1rem;padding:1rem}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+    .stat{border:1px solid var(--border);border-radius:.9rem;padding:1rem;text-align:center;background:rgba(0,0,0,.15)}
+    .stat h3{margin:.2rem 0 0;font-size:1.1rem;color:var(--muted);font-weight:600}
+    .vis{
+      aspect-ratio:1.1/1;border-radius:1rem;border:1px solid var(--border);
+      background:radial-gradient(120px 80px at 70% 20%, rgba(122,229,130,.5), transparent 60%),
+                 radial-gradient(160px 80px at 0% 80%, rgba(56,176,0,.4), transparent 60%),
+                 linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+      position:relative;overflow:hidden;
+    }
+    .vis .leaf{
+      position:absolute;inset:auto auto 15% 12%;
+      width:70%;height:70%;
+      background:conic-gradient(from 180deg at 50% 50%, rgba(56,176,0,.2), rgba(122,229,130,.35));
+      filter:blur(18px);border-radius:60% 40% 60% 40%/60% 40% 60% 40%;
+      transform:rotate(-8deg);
+    }
+    .vis svg{position:absolute;inset:0;width:100%;height:100%}
+    /* SECTIONS */
+    section{padding:3.5rem 0}
+    .section-title{font-size:1.6rem;margin:0 0 .6rem}
+    .kicker{color:var(--muted);margin:0 0 1.2rem}
+    .grid{display:grid;gap:1.2rem}
+    .grid.cards{grid-template-columns:repeat(3,1fr)}
+    .card{border:1px solid var(--border);border-radius:1rem;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));padding:1.1rem}
+    .card h3{margin:.2rem 0 .4rem}
+    .badge{display:inline-block;padding:.25rem .5rem;border:1px solid var(--border);border-radius:.5rem;color:var(--muted);font-size:.8rem}
+    .list{margin:.6rem 0 0;padding-left:1.1rem}
+    .list li{margin:.25rem 0}
+    .pill{display:inline-flex;gap:.45rem;align-items:center;padding:.35rem .6rem;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:.85rem;margin:.25rem .25rem 0 0}
+    /* CTA banner */
+    .cta-banner{margin-top:1rem;border:1px dashed var(--border);border-radius:1rem;padding:1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+    /* FOOTER */
+    footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted)}
+    .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.2rem}
+    footer a:hover{color:var(--text)}
+    .small{font-size:.9rem;color:var(--muted)}
+    /* Responsive */
+    @media (max-width: 880px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid.cards{grid-template-columns:1fr 1fr}
+      .stats{grid-template-columns:repeat(3, minmax(0,1fr))}
+      .footgrid{grid-template-columns:1fr 1fr}
+      .menu{display:none;position:absolute;right:1rem;top:60px;background:#0d1510;border:1px solid var(--border);border-radius:.8rem;padding:.6rem;flex-direction:column;box-shadow:var(--shadow)}
+      .hamburger{display:inline-block}
+    }
+    @media (max-width: 560px){ .grid.cards{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr} }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <nav>
+    <div class="container nav-wrap">
+      <a class="brand" href="#">
+        <span class="logo" aria-hidden="true">🌿</span>
+        <span>Sharifarm <span style="color:var(--accent);opacity:.9">BioAg Tech</span></span>
+      </a>
+      <button class="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">☰</button>
+      <div class="menu" id="menu">
+        <a href="#solutions">Solutions</a>
+        <a href="#technology">Technology</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn">Contact</a>
+        <a href="#consult" class="btn primary">Book a Call</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Bio • Ag • Resilience</span>
+        <h1>Nature‑powered technology for <span style="background:linear-gradient(90deg,var(--accent),var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent">smarter water and cleaner food systems</span>.</h1>
+        <p class="lead">Sharifarm blends biology and engineering to build practical tools—water‑saving devices, algae‑integrated cooling and shading, and rapid PFAS sensing—that boost productivity while cutting environmental impact.</p>
+        <div class="cta">
+          <a href="#solutions" class="btn primary">Explore Solutions</a>
+          <a href="#about" class="btn" aria-label="Learn about Sharifarm">Learn more</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div style="font-size:1.6rem;font-weight:800">30–50%</div><h3>Cooling‑energy cut*</h3></div>
+          <div class="stat"><div style="font-size:1.6rem;font-weight:800">Up to 40%</div><h3>Water saved*</h3></div>
+          <div class="stat"><div style="font-size:1.6rem;font-weight:800">Minutes</div><h3>On‑site PFAS readout</h3></div>
+        </div>
+        <p class="small" style="margin-top:.6rem">*Modeled/pilot estimates; results vary by site conditions.</p>
+      </div>
+      <div class="vis hero-card" aria-hidden="true">
+        <div class="leaf"></div>
+        <!-- Decorative SVG “networked leaf” -->
+        <svg viewBox="0 0 600 520" role="img" aria-label="Stylized network leaf">
+          <defs>
+            <linearGradient id="grad" x1="0" x2="1" y1="1" y2="0">
+              <stop offset="0" stop-color="#2a8a00"/>
+              <stop offset="1" stop-color="#7ae582"/>
+            </linearGradient>
+          </defs>
+          <path d="M80,420 C160,160 360,120 520,220" fill="none" stroke="url(#grad)" stroke-width="3" opacity=".9"/>
+          <g fill="#7ae582" opacity=".8">
+            <circle cx="120" cy="360" r="4"/><circle cx="180" cy="240" r="5"/><circle cx="260" cy="210" r="5"/><circle cx="340" cy="190" r="4"/><circle cx="420" cy="210" r="5"/><circle cx="500" cy="240" r="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="solutions">
+      <div class="container">
+        <h2 class="section-title">Solutions</h2>
+        <p class="kicker">Modular products you can deploy today or pilot with us.</p>
+        <div class="grid cards">
+          <article class="card">
+            <span class="badge">Hardware</span>
+            <h3>Portable Water‑Saving Pre‑Shower</h3>
+            <p>Elastic‑mounted capture bag + hose to reuse pre‑warm water for plants, cleaning, or flushing. Folds into a compact pouch.</p>
+            <ul class="list">
+              <li>Quick‑mount in <strong>&lt;60s</strong></li>
+              <li>Holds 8–12 L with spill guard</li>
+              <li>Food‑safe, mold‑resistant materials</li>
+            </ul>
+            <div class="pill">Households</div><div class="pill">Hotels &amp; Gyms</div>
+          </article>
+          <article class="card">
+            <span class="badge">Agri‑Cooling</span>
+            <h3>Algae‑Integrated Photobioreactor Roofing</h3>
+            <p>Dynamic shading + heat extraction for greenhouses and coastal aquaculture—reducing cooling loads while producing biomass.</p>
+            <ul class="list">
+              <li>Model‑guided shading (30–70%)</li>
+              <li>Thermo‑hydraulic loop for heat rejection</li>
+              <li>Biomass co‑product streams</li>
+            </ul>
+            <div class="pill">Greenhouses</div><div class="pill">Aquaculture</div>
+          </article>
+          <article class="card">
+            <span class="badge">Sensing</span>
+            <h3>Rapid PFAS Screening</h3>
+            <p>Field‑ready sensor concepts (fluorescence/impedance) for quick screening of PFOA/PFNA and related compounds.</p>
+            <ul class="list">
+              <li>Minutes‑scale readouts</li>
+              <li>Low‑cost consumables</li>
+              <li>API‑ready data export</li>
+            </ul>
+            <div class="pill">Utilities</div><div class="pill">Labs</div><div class="pill">Communities</div>
+          </article>
+        </div>
+
+        <div class="cta-banner" id="consult">
+          <div>
+            <strong>Want a pilot in your facility?</strong><br/>
+            We help size the system, estimate ROI, and co‑design deployment.
+          </div>
+          <div>
+            <a class="btn primary" href="mailto:info@sharifarm.com?subject=Sharifarm%20Pilot%20Inquiry">Book a free consult</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="technology">
+      <div class="container">
+        <h2 class="section-title">Technology Pillars</h2>
+        <p class="kicker">Where biology meets engineering.</p>
+        <div class="grid cards">
+          <div class="card">
+            <h3>Bio‑Thermal Design</h3>
+            <p>Coupled algae growth and heat‑transfer models guide light management, fluid flow, and heat rejection.</p>
+          </div>
+          <div class="card">
+            <h3>Surface &amp; Sensor Chemistry</h3>
+            <p>Functional nanomaterials tuned for selective PFAS interactions enable fast optical/electrical responses.</p>
+          </div>
+          <div class="card">
+            <h3>Resilience Analytics</h3>
+            <p>Scenario planning &amp; optimization quantify savings, productivity, and risk under future climate conditions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Sharifarm</h2>
+        <p class="kicker">Founded by Dr. Hamidreza Sharifan, Sharifarm builds practical BioAg Tech that saves water, improves microclimates, and supports safe, productive food systems.</p>
+        <div class="grid cards">
+          <div class="card">
+            <h3>Mission</h3>
+            <p>Design nature‑aligned products that are affordable, scalable, and measurable in real‑world use.</p>
+          </div>
+          <div class="card">
+            <h3>Values</h3>
+            <p>Evidence‑first, co‑production with communities, and open collaboration with growers and researchers.</p>
+          </div>
+          <div class="card">
+            <h3>Partners</h3>
+            <p>Universities, utilities, agriculture producers, aquaculture facilities, municipalities, and startups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Get in touch</h2>
+        <p class="kicker">Tell us about your site—size, climate, and goals—and we’ll suggest a path to pilot or deployment.</p>
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1.2rem">
+          <div class="card">
+            <h3>Email</h3>
+            <p><a href="mailto:info@sharifarm.com">info@sharifarm.com</a></p>
+            <h3>Social</h3>
+            <p>
+              <a href="#" aria-label="Sharifarm on LinkedIn">LinkedIn</a> ·
+              <a href="#" aria-label="Sharifarm on Instagram">Instagram</a> ·
+              <a href="#" aria-label="Sharifarm on X/Twitter">X</a>
+            </p>
+          </div>
+          <form class="card" method="post" action="mailto:info@sharifarm.com" enctype="text/plain">
+            <h3>Quick message</h3>
+            <label>Name<br><input name="name" required style="width:100%;padding:.6rem;border-radius:.5rem;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text)"></label><br><br>
+            <label>Email<br><input type="email" name="email" required style="width:100%;padding:.6rem;border-radius:.5rem;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text)"></label><br><br>
+            <label>Message<br><textarea name="message" rows="4" required style="width:100%;padding:.6rem;border-radius:.5rem;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text)"></textarea></label><br><br>
+            <button class="btn primary" type="submit">Send</button>
+            <p class="small">Tip: For production forms, connect a service like Formspree or your own backend.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footgrid">
+        <div>
+          <div class="brand"><span class="logo" aria-hidden="true">🌿</span><span>Sharifarm</span></div>
+          <p class="small" style="max-width:56ch">Sharifarm builds practical BioAg technologies to save water, improve microclimates, and support resilient agriculture.</p>
+        </div>
+        <div>
+          <strong>Navigate</strong><br>
+          <a href="#solutions">Solutions</a><br>
+          <a href="#technology">Technology</a><br>
+          <a href="#about">About</a><br>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <strong>Contact</strong><br>
+          <a href="mailto:info@sharifarm.com">info@sharifarm.com</a><br>
+          <span class="small">© <span id="y"></span> Sharifarm. All rights reserved.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      const m=document.getElementById('menu');
+      const isOpen=getComputedStyle(m).display!=='none';
+      m.style.display=isOpen?'none':'flex';
+    }
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
